@@ -786,8 +786,8 @@ function syncLibraryLoaded {
     # must be used in TMT plan.
     if [ -f "$TMT_TOPOLOGY_BASH" ]; then
         source $TMT_TOPOLOGY_BASH
-        export SERVERS=${TMT_GUESTS["server.hostname"]}
-        export CLIENTS=${TMT_GUESTS["client.hostname"]}
+        [ -n "${TMT_GUESTS[server.hostname]}" ] && export SERVERS=${TMT_GUESTS["server.hostname"]}
+        [ -n "${TMT_GUESTS[client.hostname]}" ] && export CLIENTS=${TMT_GUESTS["client.hostname"]}
     fi
 
     # In Beaker we have CLIENTS and SERVERS variables set, we expect each
